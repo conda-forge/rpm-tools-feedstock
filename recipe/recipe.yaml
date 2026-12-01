@@ -18,11 +18,12 @@ source:
     # Development.Module component rather than the full Development component
     # (which implies Development.Embed and therefore libpython). Since CPython
     # 3.15 conda-forge ships libpython separately and no longer pulls it in via
-    # python, so the unpatched configure step fails. Not yet submitted upstream.
+    # python, so the unpatched configure step fails. Merged upstream after 6.1.0
+    # (rpm-software-management/rpm#4325); drop when updating past it.
     - 0002-Only-require-the-Python-Development.Module-component.patch
 
 build:
-  number: 0
+  number: 1
   skip:
     - win or osx
     # The Python bindings are a stable-ABI extension module (rpm compiles _rpm
@@ -44,7 +45,7 @@ requirements:
     - ${{ stdlib("c") }}
     - make
     - cmake
-    - pkg-config
+    - pkgconf
     - gettext
     - scdoc
     - if: osx
