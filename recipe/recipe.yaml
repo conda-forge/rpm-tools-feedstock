@@ -20,11 +20,6 @@ source:
     # 3.15 conda-forge ships libpython separately and no longer pulls it in via
     # python, so the unpatched configure step fails. Not yet submitted upstream.
     - 0002-Only-require-the-Python-Development.Module-component.patch
-    # Py_LIMITED_API on a free-threaded interpreter means abi3t, which needs
-    # Python >= 3.15 as the target, so the 3.10 target fails to compile.
-    # Builds the 3.15t variant against the version-specific ABI instead.
-    # Not yet submitted upstream.
-    - 0003-Don-t-use-the-limited-API-with-free-threaded-Python.patch
 
 build:
   number: 1
@@ -39,8 +34,7 @@ build:
   script:
     - mkdir build-dir
     - cd build-dir
-    # FindPython only looks for free-threaded (t) interpreters when asked to
-    - cmake .. $CMAKE_ARGS -DWITH_SELINUX=OFF -DWITH_DBUS=OFF -DWITH_AUDIT=OFF "-DPython3_FIND_ABI=ANY;ANY;ANY;ANY"
+    - cmake .. $CMAKE_ARGS -DWITH_SELINUX=OFF -DWITH_DBUS=OFF -DWITH_AUDIT=OFF
     - cmake --build . --target install -- -j$CPU_COUNT
 
 requirements:
