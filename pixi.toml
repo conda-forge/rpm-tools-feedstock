@@ -5,7 +5,7 @@
 
 [workspace]
 name = "rpm-tools-feedstock"
-version = "2026.11.6"  # conda-smithy version used to generate this file
+version = "2026.12.2"  # conda-smithy version used to generate this file
 description = "Pixi configuration for conda-forge/rpm-tools-feedstock"
 authors = ["@conda-forge/rpm-tools"]
 channels = ["conda-forge"]
