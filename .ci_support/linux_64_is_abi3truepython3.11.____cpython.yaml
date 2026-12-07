@@ -57,6 +57,7 @@ zip_keys:
   - cxx_compiler_version
 - - python
   - is_python_min
+  - is_abi3
 zlib:
 - '1'
 zstd:
