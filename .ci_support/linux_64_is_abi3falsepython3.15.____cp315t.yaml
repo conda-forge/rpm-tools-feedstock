@@ -25,9 +25,9 @@ elfutils:
 gettext:
 - '0.25'
 is_abi3:
-- true
+- false
 is_python_min:
-- true
+- false
 libarchive:
 - '3.8'
 libcap:
@@ -45,7 +45,7 @@ pin_run_as_build:
     min_pin: x.x
     max_pin: x.x
 python:
-- 3.11.* *_cpython
+- 3.15.* *_cp315t
 python_min:
 - '3.11'
 readline:
@@ -57,6 +57,7 @@ zip_keys:
   - cxx_compiler_version
 - - python
   - is_python_min
+  - is_abi3
 zlib:
 - '1'
 zstd:
