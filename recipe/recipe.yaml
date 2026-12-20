@@ -80,6 +80,10 @@ requirements:
         - python
         - ${{ pin_compatible('elfutils') }}
     - ${{ pin_compatible('file') }}
+  run_exports:
+    # librpm has kept SONAME 10 since 4.19, but minor releases still break ABI:
+    # https://abi-laboratory.pro/index.php?view=timeline&l=rpm
+    - ${{ pin_subpackage('rpm-tools', upper_bound='x.x') }}
 
 tests:
   - python:
