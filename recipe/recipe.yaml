@@ -6,7 +6,7 @@ context:
   major_minor: ${{ (version | split('.'))[:2] | join('.') }}
 
 package:
-  name: ${{ name|lower }}
+  name: rpm-tools
   version: ${{ version }}
 
 source:
