@@ -5,11 +5,11 @@
 
 [workspace]
 name = "rpm-tools-feedstock"
-version = "2026.12.2"  # conda-smithy version used to generate this file
+version = "2026.12.19"  # conda-smithy version used to generate this file
 description = "Pixi configuration for conda-forge/rpm-tools-feedstock"
 authors = ["@conda-forge/rpm-tools"]
 channels = ["conda-forge"]
-platforms = ["linux-64", "osx-64", "win-64"]
+platforms = ["linux-64", "linux-aarch64", "osx-64", "win-64"]
 requires-pixi = ">=0.59.0"
 
 [tasks.build-locally]
@@ -47,6 +47,15 @@ description = "Debug rpm-tools-feedstock with variant linux_64_is_python_mintrue
 [feature.build.tasks."inspect-linux_64_is_python_mintruepython3.11.____cpython"]
 cmd = "inspect_artifacts --recipe-dir recipe -m .ci_support/linux_64_is_python_mintruepython3.11.____cpython.yaml"
 description = "List contents of rpm-tools-feedstock packages built for variant linux_64_is_python_mintruepython3.11.____cpython"
+[feature.build.tasks."build-linux_aarch64_is_python_mintruepython3.11.____cpython"]
+cmd = "rattler-build build --recipe recipe -m .ci_support/linux_aarch64_is_python_mintruepython3.11.____cpython.yaml --target-platform linux-aarch64"
+description = "Build rpm-tools-feedstock with variant linux_aarch64_is_python_mintruepython3.11.____cpython directly (without setup scripts)"
+[feature.build.tasks."debug-linux_aarch64_is_python_mintruepython3.11.____cpython"]
+cmd = "rattler-build debug setup --recipe recipe -m .ci_support/linux_aarch64_is_python_mintruepython3.11.____cpython.yaml --target-platform linux-aarch64"
+description = "Debug rpm-tools-feedstock with variant linux_aarch64_is_python_mintruepython3.11.____cpython directly (without setup scripts)"
+[feature.build.tasks."inspect-linux_aarch64_is_python_mintruepython3.11.____cpython"]
+cmd = "inspect_artifacts --recipe-dir recipe -m .ci_support/linux_aarch64_is_python_mintruepython3.11.____cpython.yaml"
+description = "List contents of rpm-tools-feedstock packages built for variant linux_aarch64_is_python_mintruepython3.11.____cpython"
 
 [environments]
 build = ["build"]
