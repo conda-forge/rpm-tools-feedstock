@@ -2,16 +2,16 @@ schema_version: 1
 
 context:
   name: rpm-tools
-  version: "6.1.0"
+  version: "6.1.1"
   major_minor: ${{ (version | split('.'))[:2] | join('.') }}
 
 package:
-  name: ${{ name|lower }}
+  name: rpm-tools
   version: ${{ version }}
 
 source:
   url: http://ftp.rpm.org/releases/rpm-${{ major_minor }}.x/rpm-${{ version }}.tar.bz2
-  sha256: f520810d27c74bf1c5d8b8885845c61e0c845f62d33e68b02e020633a8b62fe3
+  sha256: 9ae1074c9a2888d616b40ddbaa1477683914b76d05a02e9671f59b3e09b844ad
   patches:
     - 0001-Remove-fhardened-from-compiler-flags.patch
     # rpm only builds a stable-ABI extension module, so it needs the Python
@@ -23,7 +23,7 @@ source:
     - 0002-Only-require-the-Python-Development.Module-component.patch
 
 build:
-  number: 2
+  number: 0
   skip:
     - win or osx
     # The Python bindings are a stable-ABI extension module (rpm compiles _rpm
@@ -80,6 +80,10 @@ requirements:
         - python
         - ${{ pin_compatible('elfutils') }}
     - ${{ pin_compatible('file') }}
+  run_exports:
+    # librpm has kept SONAME 10 since 4.19, but minor releases still break ABI:
+    # https://abi-laboratory.pro/index.php?view=timeline&l=rpm
+    - ${{ pin_subpackage('rpm-tools', upper_bound='x.x') }}
 
 tests:
   - python:
